@@ -1,0 +1,20 @@
+# ---- Python 缓存 ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# ---- Webots 运行时中间产物（由控制器运行时生成） ----
+controllers/通信中间文件/*.json
+controllers/通信中间文件/*.bin
+*.wbproj
+.uploads/
+
+# ---- IDE / 系统 ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+~$*

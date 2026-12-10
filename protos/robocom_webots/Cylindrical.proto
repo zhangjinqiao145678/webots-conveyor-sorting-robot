@@ -1,0 +1,50 @@
+#VRML_SIM R2023b utf8
+# 睿抗-物料-圆柱形体.
+# license: Creative Commons Attribution 4.0 International License.
+# license url: https://creativecommons.org/licenses/by/4.0/legalcode
+# 优化：使用简单Cylinder作为碰撞体，减少接触点
+
+PROTO Cylindrical [
+  field SFVec3f     translation   0 0 0.015
+  field SFRotation  rotation      0 0 1 0
+  field SFString    name          "Cylindrical"
+  field SFBool      castShadows   FALSE
+  field SFColor     color         1.0 1.0 0.0
+]
+{
+  Solid {
+    translation IS translation
+    rotation IS rotation
+    name IS name
+    children [
+      DEF cylindricalb Shape {
+        appearance Appearance {
+          material Material {
+            diffuseColor IS color
+          }
+        }
+        geometry Mesh {
+          url [
+            "./shapes/cylindrical.STL"
+          ]
+        }
+        castShadows IS castShadows
+      }
+    ]
+    # 使用简单Cylinder作为碰撞体，减少接触点
+    # 从下面消去1/3：高度变为原来的2/3，向上偏移1/6
+    boundingObject Pose {
+      translation 0 0 0.0042
+      children [
+        Cylinder {
+          radius 0.022
+          height 0.0167
+        }
+      ]
+    }
+    physics Physics {
+      density -1
+      mass 0.01
+    }
+  }
+}

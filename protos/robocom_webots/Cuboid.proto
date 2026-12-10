@@ -1,0 +1,50 @@
+#VRML_SIM R2023b utf8
+# 睿抗-物料-长方形体.
+# license: Creative Commons Attribution 4.0 International License.
+# license url: https://creativecommons.org/licenses/by/4.0/legalcode
+# 优化：使用简单Box作为碰撞体，减少接触点
+# 修改：碰撞模型高度削减到2/3，并上移与可视化模型对齐
+
+PROTO Cuboid [
+  field SFVec3f     translation   0 0 0.0125
+  field SFRotation  rotation      0 0 1 0
+  field SFString    name          "Cuboid"
+  field SFBool      castShadows   FALSE
+  field SFColor     color         1.0 0.0 0.0
+]
+{
+  Solid {
+    translation IS translation
+    rotation IS rotation
+    name IS name
+    children [
+      DEF cuboidb Shape {
+        appearance Appearance {
+          material Material {
+            diffuseColor IS color
+          }
+        }
+        geometry Mesh {
+          url [
+            "./shapes/cuboid.STL"
+          ]
+        }
+        castShadows IS castShadows
+      }
+    ]
+    # 碰撞体：高度削减到2/3（删除下方1/3），并上移使其与可视化模型底部对齐
+    # 原高度0.02 -> 新高度0.01333，上移使顶部与原顶部对齐
+    boundingObject Pose {
+      translation 0 0 0.00333
+      children [
+        Box {
+          size 0.035 0.055 0.01333
+        }
+      ]
+    }
+    physics Physics {
+      density -1
+      mass 0.01
+    }
+  }
+}
